@@ -4,6 +4,7 @@ const app = express();
 const http = require("http");
 const fs = require("fs");
 
+
 let user;
 fs.readFile("database/user.json", "utf8", (err, data) => {
     if (err) {
@@ -33,7 +34,7 @@ app.post("/create-item", (req, res) => {
 });
 
 app.get('/author', (req, res) => {
-    res.render("author");
+    res.render("author", {user: user});
 });
 
 app.get('/', function(req, res) {
