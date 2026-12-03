@@ -3,20 +3,40 @@
 //console.log('train task ishga tushdi!');
 
 //A-TASK
-function countLetter(letter, word) {
-    let count = 0;
-
-    for(let i = 0; i < word.length; i++) {
-        if (word[i] === letter) {
-            count++;
-        }
+//1-sposob
+function countLetter(letter, word, callback) {
+    if (typeof letter !== "string" || typeof word !== "string") {
+        callback("insert strings", null);
+        return;
     }
-    return count;
+
+    let count = 0;
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] === letter) count++;
+    }
+    callback(null, count);
 }
 
-console.log(countLetter("o", "gorgeous"));
-console.log(countLetter("e", "Devex Academy"));
-console.log(countLetter("K", "Mina"))
+countLetter("o", "gorgeous", (err, data) => {
+    if (err) console.log("ERROR:", err);
+    else console.log(data); // 2
+});
+
+//2-sposob
+// function countLetter(letter, word) {
+//     let count = 0;
+
+//     for(let i = 0; i < word.length; i++) {
+//         if (word[i] === letter) {
+//             count++;
+//         }
+//     }
+//     return count;
+// };
+
+// console.log(countLetter("o", "gorgeous")); //2
+// console.log(countLetter("e", "Devex Academy")); //3
+// console.log(countLetter("K", "Mina")) //0
 
 // console.log("Jack Ma maslahatlari");
 // const list = [
