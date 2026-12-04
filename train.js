@@ -2,40 +2,21 @@
 //console.log('train task ishga tushdi!');
 
 //A-TASK
-//☘1-sposob
-function countLetter(letter, word, callback) {
-    if (typeof letter !== "string" || typeof word !== "string") {
-        callback("insert strings", null);
-        return;
-    }
 
+function countLetter(letter, word) {
     let count = 0;
-    for (let i = 0; i < word.length; i++) {
-        if (word[i] === letter) count++;
+
+    for(let i = 0; i < word.length; i++) {
+        if (word[i] === letter) {
+            count++;
+        }
     }
-    callback(null, count);
-}
+    return count;
+};
 
-countLetter("o", "gorgeous", (err, data) => {
-    if (err) console.log("ERROR:", err);
-    else console.log(data); // 2
-});
-
-//☘2-sposob
-// function countLetter(letter, word) {
-//     let count = 0;
-
-//     for(let i = 0; i < word.length; i++) {
-//         if (word[i] === letter) {
-//             count++;
-//         }
-//     }
-//     return count;
-// };
-
-// console.log(countLetter("o", "gorgeous")); //2
-// console.log(countLetter("e", "Devex Academy")); //3
-// console.log(countLetter("K", "Mina")) //0
+console.log(countLetter("o", "gorgeous")); //2
+console.log(countLetter("e", "Devex Academy")); //3
+console.log(countLetter("K", "Mina")) //0
 
 
 //🔗Messy code
@@ -92,7 +73,7 @@ countLetter("o", "gorgeous", (err, data) => {
 //     }      
 // }
 
-// maslahatBering(10, (err, data) => {
+// maslahatBering("salom", (err, data) => {
 //     if(err) console.log("ERROR:", err);
 //     console.log("javob:", data);
 // });
@@ -101,7 +82,7 @@ countLetter("o", "gorgeous", (err, data) => {
 //null ni qiymatini ko'rishimiz shartmas, 
 //yoki xatolik bo'lsin yoki qaytadan qiymatni ko'rsatsin
 
-//maslahatBering("salom", (err, data) => {
+// maslahatBering("salom", (err, data) => {
 //     if (err) console.log("ERROR:", err);
 //     else {
 //         console.log("javob:", data);
@@ -139,7 +120,7 @@ countLetter("o", "gorgeous", (err, data) => {
 
 ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
 //ASYNC.then.catch
-//async function maslahatBering(a) {
+// async function maslahatBering(a) {
 //     if(typeof a !== "number") throw new Error("insert a number");
 //     else if(a <= 20) return list[0];
 //     else if (a > 20 && a <= 30) return list[1];
@@ -151,33 +132,33 @@ countLetter("o", "gorgeous", (err, data) => {
 //     }      
 // }
 
-// console.log("passed here 0");
-// maslahatBering(25)
-//  .then(data => {
-//     console.log("javob:", data);
-//  })
-//  .catch(err) => {
-//     console.log("ERROR:", err);
-//  });
-// console.log("passed here 1");
+// // console.log("passed here 0");
+// // maslahatBering(25)
+// //  .then(data => {
+// //     console.log("javob:", data);
+// //  })
+// //  .catch((err) => {
+// //     console.log("ERROR:", err);
+// //  });
+// // console.log("passed here 1");
 
-////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
-//messy code-bir nechta narsalarni sorasak
-////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+// //messy code-bir nechta narsalarni sorasak
+// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
 
-////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
-//call via asyn/await
-// async function run () {
-//     let javob = await maslahatBering(20);
-//     console.log(javob);
-//     javob = await maslahatBering(31);
-//     console.log(javob);
-//     javob = await maslahatBering(41);
-//     console.log(javob);
-// }
-// run();
+// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+// // call via asyn/await
+// // async function run () {
+// //     let javob = await maslahatBering(20);
+// //     console.log(javob);
+// //     javob = await maslahatBering(65);
+// //     console.log(javob);
+// //     javob = await maslahatBering(41);
+// //     console.log(javob);
+// // }
+// // run();
 
-////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
 // async function maslahatBering(a) {
 //     if(typeof a !== "number") throw new Error ("insert a number");
 //     else if(a <= 20) return list[0];
@@ -189,22 +170,22 @@ countLetter("o", "gorgeous", (err, data) => {
 //        return new Promise((resolve, reject) => {
 //         setTimeout(() => {
 //           resolve(list[5]);
-//      }, 5000);  
+//      }, 7000);  
 //   });  
 //  }    
-//}
-
-// async function run () {
-//     let javob = await maslahatBering(20);
-//     console.log(javob);
-//     javob = await maslahatBering(31);
-//     console.log(javob);
-//     javob = await maslahatBering(41);
-//     console.log(javob);
 // }
-// run();
 
-////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+// // async function run () {
+// //     let javob = await maslahatBering(20);
+// //     console.log(javob);
+// //     javob = await maslahatBering(65);
+// //     console.log(javob);
+// //     javob = await maslahatBering(41);
+// //     console.log(javob);
+// // }
+// // run();
+
+// //☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
 // async function maslahatBering(a) {
 //     if(typeof a !== "number") throw new Error ("insert a number");
 //     else if(a <= 20) return list[0];
@@ -216,13 +197,15 @@ countLetter("o", "gorgeous", (err, data) => {
 //        return new Promise((resolve, reject) => {
 //         setInterval(() => {
 //           resolve(list[5]);
-//      }, 1000);  
+//      }, 6000);  
 //   });  
 //  }    
-//}
+// }
 
 // async function run () {
-//     let javob = await maslahatBering(20);
+//     let javob = await maslahatBering(65);
+//     console.log(javob);
+//      javob = await maslahatBering(25);
 //     console.log(javob);
 // }
 // run();
