@@ -2,6 +2,13 @@
 //console.log('train task ishga tushdi!');
 
 //A-TASK
+// Harf sifatida kiritilgan birinchi parametr, 
+// kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi
+// Funktsiya tuzing
+
+// Masalan: countLetter("e", "engineer")
+// 'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
+// 3 sonini qaytaradi
 
 function countLetter(letter, word) {
     let count = 0;
@@ -132,30 +139,30 @@ console.log(countLetter("K", "Mina")) //0
 //     }      
 // }
 
-// // console.log("passed here 0");
-// // maslahatBering(25)
-// //  .then(data => {
-// //     console.log("javob:", data);
-// //  })
-// //  .catch((err) => {
-// //     console.log("ERROR:", err);
-// //  });
-// // console.log("passed here 1");
+// console.log("passed here 0");
+// maslahatBering(25)
+//  .then(data => {
+//     console.log("javob:", data);
+//  })
+//  .catch((err) => {
+//     console.log("ERROR:", err);
+//  });
+// console.log("passed here 1");
 
-// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
-// //messy code-bir nechta narsalarni sorasak
-// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+//messy code-bir nechta narsalarni sorasak
+////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
 
-// ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
-// // call via asyn/await
-// // async function run () {
-// //     let javob = await maslahatBering(20);
-// //     console.log(javob);
-// //     javob = await maslahatBering(65);
-// //     console.log(javob);
-// //     javob = await maslahatBering(41);
-// //     console.log(javob);
-// // }
+////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
+// call via asyn/await
+// async function run () {
+//     let javob = await maslahatBering(20);
+//     console.log(javob);
+//     javob = await maslahatBering(65);
+//     console.log(javob);
+//     javob = await maslahatBering(41);
+//     console.log(javob);
+// }
 // // run();
 
 // ////☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
@@ -175,15 +182,15 @@ console.log(countLetter("K", "Mina")) //0
 //  }    
 // }
 
-// // async function run () {
-// //     let javob = await maslahatBering(20);
-// //     console.log(javob);
-// //     javob = await maslahatBering(65);
-// //     console.log(javob);
-// //     javob = await maslahatBering(41);
-// //     console.log(javob);
-// // }
-// // run();
+// async function run () {
+//     let javob = await maslahatBering(20);
+//     console.log(javob);
+//     javob = await maslahatBering(65);
+//     console.log(javob);
+//     javob = await maslahatBering(41);
+//     console.log(javob);
+// }
+// run();
 
 // //☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘☘
 // async function maslahatBering(a) {
