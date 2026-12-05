@@ -1,15 +1,20 @@
 //console.log('TRAIN AREA ishga tushdi!');
 //console.log('train task ishga tushdi!');
+//MITTASK'larni train.js fileda yozasiz!
 
-//A-TASK
-// Harf sifatida kiritilgan birinchi parametr, 
-// kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi
-// Funktsiya tuzing
+//yozish tartibingiz:
+
+//Masalani izohi
+//A-TASK:
+
+//Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni 
+// ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
 
 // Masalan: countLetter("e", "engineer")
 // 'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
 // 3 sonini qaytaradi
 
+//A-TASK
 function countLetter(letter, word) {
     let count = 0;
 
