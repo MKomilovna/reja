@@ -1,12 +1,24 @@
 //console.log('TRAIN AREA ishga tushdi!');
 //console.log('train task ishga tushdi!');
-//MITTASK'larni train.js fileda yozasiz!
 
-//yozish tartibingiz:
+// TASK B:
+// Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+// MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 
-//Masalani izohi
-//A-TASK:
+//TASK B:
+function countDigits(str) {
+    let count = 0;
+    for (let a = 0; a < str.length; a++) {
+        if (!isNaN(Number(str[a])) && str[a] !== " ") {
+            count++;
+        }
+    }
+    return count;
+}
 
+console.log(countDigits("abcd567efg890")); //6
+
+//TASK A:
 //Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni 
 // ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
 
@@ -14,21 +26,21 @@
 // 'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
 // 3 sonini qaytaradi
 
-//A-TASK
-function countLetter(letter, word) {
-    let count = 0;
+//TASK A:
+// function countLetter(letter, word) {
+//     let count = 0;
 
-    for(let i = 0; i < word.length; i++) {
-        if (word[i] === letter) {
-            count++;
-        }
-    }
-    return count;
-};
+//     for(let i = 0; i < word.length; i++) {
+//         if (word[i] === letter) {
+//             count++;
+//         }
+//     }
+//     return count;
+// };
 
-console.log(countLetter("o", "gorgeous")); //2
-console.log(countLetter("e", "Devex Academy")); //3
-console.log(countLetter("K", "Mina")) //0
+// console.log(countLetter("o", "gorgeous")); //2
+// console.log(countLetter("e", "Devex Academy")); //3
+// console.log(countLetter("K", "Mina")) //0
 
 
 //🔗Messy code
