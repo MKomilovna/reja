@@ -1,22 +1,83 @@
 //console.log('TRAIN AREA ishga tushdi!');
 //console.log('train task ishga tushdi!');
 
+//TASK C:
+//Shunday class tuzing nomi Shop, va uni constructoriga 3 hil
+//mahsulot pass bolsin, hamda classning 3 ta methodi bolsin, biri qoldiq,
+//biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
+//MASALAN: const shop = new hop (4,5,2);
+//shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud!
+// shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1 ta non,
+//5ta lagmon va 6 ta cola mavjud!
+
+//TASK C:
+class Shop {
+    constructor(non, osh, pepsi) {
+        this.mahsulotlar = { non, osh, pepsi};
+    }
+
+    #vaqt() {
+        const now = new Date();
+        const soat = String(now.getHours()).padStart(2, "0");
+        const daqiqa = String(now.getMinutes()).padStart(2, "0");
+        return `${soat}:${daqiqa}`;
+    }
+
+    qoldiq() {
+        const { non, osh, pepsi } = this.mahsulotlar;
+        const natija = `hozir ${this.#vaqt()}da ${non}ta non, ${osh}ta osh va ${pepsi}ta pepsi mavjud!`;
+        console.log(natija);
+        return natija;
+    }
+
+    sotish(nom, miqdor) {
+        console.log(`[${this.#vaqt()}] sotish: ${nom}, ${miqdor}ta`);
+
+        if (!(nom in this.mahsulotlar)) {
+            console.log(`Xato: "${nom}" degan mahsulot yo'q!`);
+            return;
+        }
+        if (this.mahsulotlar[nom] < miqdor) {
+            console.log(`Xato: yetarli ${nom} yo'q! Qoldiq: ${this.mahsulotlar[nom]}ta`);
+            return;
+        }
+        this.mahsulotlar[nom] -= miqdor;
+    }
+
+    qabul(nom, miqdor) {
+        console.log(`[${this.#vaqt()}] qabul: ${nom}, ${miqdor}ta`);
+
+        if (!(nom in this.mahsulotlar)) {
+            console.log(`Xato: "${nom}" degan mahsulot yo'q!`);
+            return;
+        }
+        this.mahsulotlar[nom] += miqdor;
+    }
+}
+
+// Sinab ko'rish
+const shop = new Shop(4, 5, 2);
+shop.qoldiq();            
+shop.sotish("non", 3);
+shop.qabul("pepsi", 4);
+shop.qoldiq();           
+
 // TASK B:
 // Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
 // MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 
 //TASK B:
-function countDigits(str) {
-    let count = 0;
-    for (let a = 0; a < str.length; a++) {
-        if (!isNaN(Number(str[a])) && str[a] !== " ") {
-            count++;
-        }
-    }
-    return count;
-}
+// function countDigits(str) {
+//     let count = 0;
+//     for (let a = 0; a < str.length; a++) {
+//         if (!isNaN(Number(str[a])) && str[a] !== " ") {
+//             count++;
+//         }
+//     }
+//     return count;
+// }
 
-console.log(countDigits("abcd567efg890")); //6
+// console.log(countDigits("abcd567efg890")); //6
 
 //TASK A:
 //Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni 
