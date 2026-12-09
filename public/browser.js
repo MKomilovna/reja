@@ -21,11 +21,11 @@ document
     e.preventDefault();
 
   axios
-    .post("/create-item", { reja: new_reja})
+    .post("/create-item", { reja: createField.value })
     .then((response) => {
         document
         .getElementById("item-list")
-        .insertAdjacentHTML("beforeend", itemTemplate(response.data))
+        .insertAdjacentHTML("beforeend", itemTemplate(response.data));
      createField.value = "";
      createField.focus();
     })
