@@ -1,5 +1,20 @@
 //console.log('TRAIN AREA ishga tushdi!');
 //console.log('train task ishga tushdi!');
+//TASK D:
+//Shunday function tuzing, u 2ta string parametr ega bolsin,
+//hamda agar har ikkala string bir hil harflardan iborat bolsa
+//true aks holda false qaytarsin
+//MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
+
+//TASK D:
+function checkContent(str1, str2) {
+    if (str1.length !== str2.length) return false;
+    const sort = (str) => str.split("").sort().join("");
+    return sort(str1) === sort(str2);
+};
+
+console.log(checkContent("genius", "ignsoa")); //false
+console.log(checkContent("uzbchess", "cbseushz")); //true
 
 //TASK C:
 //Shunday class tuzing nomi Shop, va uni constructoriga 3 hil
@@ -11,56 +26,56 @@
 //5ta lagmon va 6 ta cola mavjud!
 
 //TASK C:
-class Shop {
-    constructor(non, osh, pepsi) {
-        this.mahsulotlar = { non, osh, pepsi};
-    }
+// class Shop {
+//     constructor(non, osh, pepsi) {
+//         this.mahsulotlar = { non, osh, pepsi};
+//     }
 
-    #vaqt() {
-        const now = new Date();
-        const soat = String(now.getHours()).padStart(2, "0");
-        const daqiqa = String(now.getMinutes()).padStart(2, "0");
-        return `${soat}:${daqiqa}`;
-    }
+//     #vaqt() {
+//         const now = new Date();
+//         const soat = String(now.getHours()).padStart(2, "0");
+//         const daqiqa = String(now.getMinutes()).padStart(2, "0");
+//         return `${soat}:${daqiqa}`;
+//     }
 
-    qoldiq() {
-        const { non, osh, pepsi } = this.mahsulotlar;
-        const natija = `hozir ${this.#vaqt()}da ${non}ta non, ${osh}ta osh va ${pepsi}ta pepsi mavjud!`;
-        console.log(natija);
-        return natija;
-    }
+//     qoldiq() {
+//         const { non, osh, pepsi } = this.mahsulotlar;
+//         const natija = `hozir ${this.#vaqt()}da ${non}ta non, ${osh}ta osh va ${pepsi}ta pepsi mavjud!`;
+//         console.log(natija);
+//         return natija;
+//     }
 
-    sotish(nom, miqdor) {
-        console.log(`[${this.#vaqt()}] sotish: ${nom}, ${miqdor}ta`);
+//     sotish(nom, miqdor) {
+//         console.log(`[${this.#vaqt()}] sotish: ${nom}, ${miqdor}ta`);
 
-        if (!(nom in this.mahsulotlar)) {
-            console.log(`Xato: "${nom}" degan mahsulot yo'q!`);
-            return;
-        }
-        if (this.mahsulotlar[nom] < miqdor) {
-            console.log(`Xato: yetarli ${nom} yo'q! Qoldiq: ${this.mahsulotlar[nom]}ta`);
-            return;
-        }
-        this.mahsulotlar[nom] -= miqdor;
-    }
+//         if (!(nom in this.mahsulotlar)) {
+//             console.log(`Xato: "${nom}" degan mahsulot yo'q!`);
+//             return;
+//         }
+//         if (this.mahsulotlar[nom] < miqdor) {
+//             console.log(`Xato: yetarli ${nom} yo'q! Qoldiq: ${this.mahsulotlar[nom]}ta`);
+//             return;
+//         }
+//         this.mahsulotlar[nom] -= miqdor;
+//     }
 
-    qabul(nom, miqdor) {
-        console.log(`[${this.#vaqt()}] qabul: ${nom}, ${miqdor}ta`);
+//     qabul(nom, miqdor) {
+//         console.log(`[${this.#vaqt()}] qabul: ${nom}, ${miqdor}ta`);
 
-        if (!(nom in this.mahsulotlar)) {
-            console.log(`Xato: "${nom}" degan mahsulot yo'q!`);
-            return;
-        }
-        this.mahsulotlar[nom] += miqdor;
-    }
-}
+//         if (!(nom in this.mahsulotlar)) {
+//             console.log(`Xato: "${nom}" degan mahsulot yo'q!`);
+//             return;
+//         }
+//         this.mahsulotlar[nom] += miqdor;
+//     }
+// }
 
-// Sinab ko'rish
-const shop = new Shop(4, 5, 2);
-shop.qoldiq();            
-shop.sotish("non", 3);
-shop.qabul("pepsi", 4);
-shop.qoldiq();           
+// // Sinab ko'rish
+// const shop = new Shop(4, 5, 2);
+// shop.qoldiq();            
+// shop.sotish("non", 3);
+// shop.qabul("pepsi", 4);
+// shop.qoldiq();           
 
 // TASK B:
 // Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
